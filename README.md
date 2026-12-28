@@ -8,11 +8,11 @@
 
 [Logo license](LOGO-LICENSE.md)
 
-Who designed this?! A KyotoBlazeDev made this image using a Microsoft Paint.
+Who designed this?! A KyotoBlazeDev made this image using Microsoft Paint.
 
 ![Raw NeoCrystal sprite sheet](assets/NeoCrystal_XFCE_GUI.png)
 
-NeoCrystal turns the hand-drawn concept into an installable theme. The Xfwm decorations use the original pixel glyphs for the window controls and cyan accents along the plum frames. GTK 3 styles the buttons, tabs, menus, toggles, sliders, and selection states. The Xfce notification theme uses the sketch's purple card.
+NeoCrystal is a GTK theme for Xfce. Maybe you should read trademark guidelines; yes, you should. I'd make NeoCrystal theme variants for its repository, NeoCrystal-Theme-Xfce.
 
 ## Install and enable
 
@@ -34,9 +34,12 @@ The installer copies the theme into `~/.themes` by default. You can also pass a 
 
 GTK 4, libadwaita, Qt, and GTK 2 applications can retain their own widget styling. The window decorations apply to windows managed and decorated by Xfwm on X11.
 
+> [!NOTE]
+> Don't worry, the theme is installable for your local account in `~/themes` by default _(spoiler warning: btw i use Debian for dev)_
+
 ## Edit the design
 
-The regular GTK buttons and dropdown faces use slices from the original artwork. The dropdown paints the white arrow separately, so the triangle stays intact as the header widens. The toggle, volume track and thumb, and checkbox sprites come directly from the original drawing and use nearest-neighbor scaling.
+The regular GTK buttons and dropdown faces use slices from the original artwork. The dropdown paints the white arrow separately, so the triangle stays intact as the header widens. The toggle, volume track and thumb, and checkbox sprites come directly from the original drawing and use nearest-neighbor scaling (still yet to I'd learn something hilarious, now i'm dumb)
 
 The updated sheet also supplies the inactive Xfwm controls and disabled GTK button, dropdown, switch, slider, checkbox, radio, and joined-segment artwork.
 
@@ -57,3 +60,6 @@ Run `GTK_THEME=NeoCrystal python3 tools/preview-toggle.py` after installing the 
 The installer includes **NeoCrystal-hdpi** (1.5× Xfwm decorations) and **NeoCrystal-xhdpi** (2× Xfwm decorations). Their title bars are 30 and 40 pixels tall, respectively. Both use nearest-neighbor resizing so the original pixel palette stays intact. The matching Appearance styles share NeoCrystal's GTK assets and add a thicker panel bevel while keeping the existing one-pixel panel border at 1× GTK scaling.
 
 Choose a variant in **Window Manager → Style** and, for its panel bevel, in **Appearance → Style**. GTK application and font scaling remain separate Xfce settings. Keep all three theme folders together if you install them by copying instead of running the installer.
+
+## Easter egg
+Maybe you will find the hidden wallpapers stored in the second commit, and yeah.
