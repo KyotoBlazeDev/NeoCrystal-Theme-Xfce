@@ -35,7 +35,7 @@ The installer copies the theme into `~/.themes` by default. You can also pass a 
 GTK 4, libadwaita, Qt, and GTK 2 applications can retain their own widget styling. The window decorations apply to windows managed and decorated by Xfwm on X11.
 
 > [!NOTE]
-> Don't worry, the theme is installable for your local account in `~/themes` by default _(spoiler warning: btw i use Debian for dev)_
+> Don't worry, the theme is installable for your local account in `~/.themes` by default _(spoiler warning: btw i use Debian for dev)_
 
 ## Edit the design
 
