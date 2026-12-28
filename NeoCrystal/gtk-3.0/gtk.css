@@ -387,7 +387,8 @@ tooltip.background {
   border-image: url("assets/panel-divider.png") 1 stretch;
 }
 
-/* Nine-slice the original pixel edges while GTK lays out live labels. */
+/* Keep all five top and six bottom rows of the hover corners unscaled.
+ * The painted border can extend into the padding without changing layout. */
 button:not(.flat):not(:disabled),
 button.flat:hover:not(:disabled),
 button.flat:active:not(:disabled),
@@ -396,7 +397,8 @@ button.flat:checked:not(:disabled) {
   background-clip: padding-box;
   border: 4px solid transparent;
   border-radius: 0;
-  border-image: url("assets/button.png") 4 stretch;
+  border-image: url("assets/button.png") 5 4 6 4 stretch;
+  border-image-width: 5px 4px 6px 4px;
   box-shadow: none;
   color: #fff;
   padding: 1px 5px;
@@ -421,7 +423,6 @@ button:active:not(:disabled):not(.combo):not(.radio) {
 .xfce4-panel button#launcher-button,
 .xfce4-panel button#launcher-arrow {
   border-width: 1px;
-  border-image-width: 4px;
 }
 
 .xfce4-panel button#launcher-button:hover:not(:disabled),
@@ -487,6 +488,22 @@ notebook > header.bottom tab:hover {
 
 notebook > header.bottom tab:checked {
   border-image-source: url("assets/tab-selected-bottom.png");
+}
+
+notebook > header.left tab:hover {
+  border-image-source: url("assets/tab-hover-left.png");
+}
+
+notebook > header.left tab:checked {
+  border-image-source: url("assets/tab-selected-left.png");
+}
+
+notebook > header.right tab:hover {
+  border-image-source: url("assets/tab-hover-right.png");
+}
+
+notebook > header.right tab:checked {
+  border-image-source: url("assets/tab-selected-right.png");
 }
 
 check:not(:indeterminate),

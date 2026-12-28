@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[1]
 THEME = ROOT / "NeoCrystal"
 SCALES = {"NeoCrystal": (1, 1), "NeoCrystal-hdpi": (3, 2), "NeoCrystal-xhdpi": (2, 1)}
-ORIGINAL = Image.open(ROOT / "NeoCrystal_XFCE_GUI.png").convert("RGBA")
+ORIGINAL = Image.open(ROOT / "assets" / "NeoCrystal_XFCE_GUI.png").convert("RGBA")
 HEIGHT = 20
 EDGE = 5
 TRANSPARENT = (0, 0, 0, 0)
@@ -165,7 +165,7 @@ def build_buttons():
     toggled = {
         "stick": ((250, 75), (231, 75), (250, 57), (250, 40)),
         "shade": ((269, 75), (231, 40), (269, 57), (269, 40)),
-        "maximize": ((213, 40), (213, 22), (195, 22), (195, 40)),
+        "maximize": ((213, 39), (213, 22), (195, 22), (195, 40)),
     }
     for name, left in columns.items():
         for index, (state, (top, height)) in enumerate(states.items()):
@@ -204,6 +204,8 @@ def build_gtk_artwork():
         image.save(assets / f"{name}.png")
         if name in {"tab-selected", "tab-hover"}:
             image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(assets / f"{name}-bottom.png")
+            image.transpose(Image.Transpose.ROTATE_90).save(assets / f"{name}-left.png")
+            image.transpose(Image.Transpose.ROTATE_270).save(assets / f"{name}-right.png")
 
     # Keep four-pixel corners and a single center column. GTK slices this
     # strip in both directions so the frame can grow around live text.
