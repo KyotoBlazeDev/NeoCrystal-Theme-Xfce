@@ -1,0 +1,5 @@
+@import url("../../NeoCrystal/gtk-3.0/gtk.css");
+
+.xfce4-panel.background:not(.vertical):not(.deskbar) {
+  background-image: url("panel-bevel.png");
+}

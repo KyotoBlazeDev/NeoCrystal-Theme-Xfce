@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=NeoCrystal-xhdpi
+Comment=Plum and cyan pixel-art theme for Xfce
+
+[X-GNOME-Metatheme]
+GtkTheme=NeoCrystal-xhdpi
+MetacityTheme=NeoCrystal-xhdpi

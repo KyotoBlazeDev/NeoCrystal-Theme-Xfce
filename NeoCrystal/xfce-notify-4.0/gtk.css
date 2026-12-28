@@ -1,0 +1,33 @@
+#XfceNotifyWindow {
+  background-color: rgba(163, 73, 164, 0.88);
+  background-image: none;
+  background-clip: padding-box;
+  border: 5px solid transparent;
+  border-radius: 0;
+  border-image: url("card.png") 5 stretch;
+  color: #fff;
+  padding: 6px;
+}
+
+#XfceNotifyWindow label,
+#XfceNotifyWindow image {
+  color: #fff;
+}
+
+#XfceNotifyWindow label#summary {
+  font-weight: bold;
+}
+
+#XfceNotifyWindow button {
+  background-color: #741b7c;
+  background-image: none;
+  border: 1px solid #56136e;
+  border-radius: 3px;
+  color: #fff;
+  padding: 4px 8px;
+}
+
+#XfceNotifyWindow button:hover,
+#XfceNotifyWindow button:focus {
+  border-color: #04d9fc;
+}
