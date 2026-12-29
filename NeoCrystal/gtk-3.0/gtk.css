@@ -152,6 +152,11 @@ combobox menu {
   padding: 3px;
 }
 
+/* Use the original frame bevel on popovers such as Power Manager's warning. */
+popover.background {
+  border: 1px solid @crystal_face;
+}
+
 menuitem {
   padding: 4px 8px;
 }
@@ -349,22 +354,6 @@ progressbar progress {
   min-height: 4px;
   min-width: 4px;
 }
-
-scrollbar trough {
-  background-color: @theme_base_color;
-}
-
-scrollbar slider {
-  background-color: @crystal_face;
-  border: 2px solid @theme_base_color;
-  border-radius: 3px;
-  min-width: 7px;
-  min-height: 7px;
-}
-
-scrollbar.vertical slider { min-height: 24px; }
-scrollbar.horizontal slider { min-width: 24px; }
-scrollbar slider:hover { background-color: @crystal_hover; }
 
 tooltip.background {
   background-color: @theme_base_color;
@@ -649,4 +638,110 @@ combobox button.combo:disabled {
 
 .stack-switcher > button:checked:disabled {
   border-image-source: url("assets/segment-disabled-selected-frame.png");
+}
+
+scrollbar {
+  -GtkScrollbar-has-backward-stepper: true;
+  -GtkScrollbar-has-forward-stepper: true;
+}
+
+scrollbar trough {
+  background-color: @theme_base_color;
+}
+
+/* Both orientations share the two-pixel bevel from the thumb slice. */
+scrollbar slider {
+  background-color: @crystal_face;
+  border: 0 solid transparent;
+  border-bottom-width: 2px;
+  border-image: url("assets/scrollbar-thumb.png") 0 0 2 0 stretch;
+  box-shadow: none;
+}
+
+scrollbar.vertical slider {
+  min-width: 6px;
+  min-height: 22px;
+}
+
+scrollbar.horizontal slider {
+  min-width: 24px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: @crystal_hover;
+  border-image-source: url("assets/scrollbar-thumb-hover.png");
+}
+
+scrollbar slider:active {
+  background-color: @crystal_pressed;
+  border-image-source: url("assets/scrollbar-thumb-pressed.png");
+}
+
+/* The stepper sprites contain their own arrows and bevels. */
+scrollbar button:not(.flat):not(:disabled),
+scrollbar button:not(.flat):disabled,
+scrollbar button:active:not(:disabled):not(.combo):not(.radio) {
+  min-width: 20px;
+  min-height: 22px;
+  padding: 0;
+  border: 0;
+  border-image: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  box-shadow: none;
+  -gtk-icon-source: none;
+}
+
+scrollbar button:disabled {
+  opacity: 0.55;
+}
+
+scrollbar.vertical button.up {
+  background-image: url("assets/scrollbar-up.png");
+}
+
+scrollbar.vertical button.up:hover:not(:disabled) {
+  background-image: url("assets/scrollbar-up-hover.png");
+}
+
+scrollbar.vertical button.up:active:not(:disabled) {
+  background-image: url("assets/scrollbar-up-pressed.png");
+}
+
+scrollbar.vertical button.down {
+  background-image: url("assets/scrollbar-down.png");
+}
+
+scrollbar.vertical button.down:hover:not(:disabled) {
+  background-image: url("assets/scrollbar-down-hover.png");
+}
+
+scrollbar.vertical button.down:active:not(:disabled) {
+  background-image: url("assets/scrollbar-down-pressed.png");
+}
+
+scrollbar.horizontal button.up {
+  background-image: url("assets/scrollbar-left.png");
+}
+
+scrollbar.horizontal button.up:hover:not(:disabled) {
+  background-image: url("assets/scrollbar-left-hover.png");
+}
+
+scrollbar.horizontal button.up:active:not(:disabled) {
+  background-image: url("assets/scrollbar-left-pressed.png");
+}
+
+scrollbar.horizontal button.down {
+  background-image: url("assets/scrollbar-right.png");
+}
+
+scrollbar.horizontal button.down:hover:not(:disabled) {
+  background-image: url("assets/scrollbar-right-hover.png");
+}
+
+scrollbar.horizontal button.down:active:not(:disabled) {
+  background-image: url("assets/scrollbar-right-pressed.png");
 }

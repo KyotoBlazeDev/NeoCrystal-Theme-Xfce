@@ -183,9 +183,26 @@ def build_buttons():
                 write(f"{name}-toggled-{state}", strip)
 
 
+def build_scrollbar_artwork(assets):
+    for suffix, top, height in (("", 144, 11), ("-pressed", 157, 10), ("-hover", 169, 11)):
+        for direction, left in (("down", 2), ("up", 14), ("right", 26), ("left", 38)):
+            stepper = ORIGINAL.crop((left, top, left + 10, top + height))
+            stepper.resize((20, 2 * height), Image.Resampling.NEAREST).save(
+                assets / f"scrollbar-{direction}{suffix}.png"
+            )
+
+    # Both orientations share the face and bottom bevel. Sample one column.
+    for suffix, left in (("", 1), ("-hover", 6), ("-pressed", 11)):
+        thumb = ORIGINAL.crop((left, 220, left + 1, 222))
+        thumb.resize((2, 4), Image.Resampling.NEAREST).save(
+            assets / f"scrollbar-thumb{suffix}.png"
+        )
+
+
 def build_gtk_artwork():
     theme = THEME
     assets = theme / "gtk-3.0" / "assets"
+    build_scrollbar_artwork(assets)
     slices = {
         "button": (61, 113, 115, 129),
         "button-hover": (173, 113, 227, 129),
