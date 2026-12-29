@@ -14,6 +14,24 @@ Who designed this?! A KyotoBlazeDev made this image using Microsoft Paint.
 
 NeoCrystal is a GTK theme for Xfce. Maybe you should read trademark guidelines; yes, you should. I'd make NeoCrystal theme variants for its repository, NeoCrystal-Theme-Xfce.
 
+NeoCrystal Dark is planned for release on January 3, 2027.
+
+## GUI features
+
+![NeoCrystal GTK 3 controls, list and tree selections, and Xfce taskbar buttons](assets/neocrystal-gtk-preview.png)
+
+- **GTK 3 controls** include pixel-art buttons, dropdowns, segmented controls, tabs, switches, checkboxes, radio buttons, sliders, and scrollbars. The theme also styles entries, progress bars, menus, and popovers.
+- **Button states** use larger pixel corners on hover and press. Normal and hovered buttons keep a two-pixel bottom shadow at 1× GTK scale, and flat buttons keep their size when hovered.
+- **Selection** uses corner markers on GTK list rows. Standard tree views keep a selection background when focus moves elsewhere. In Power Manager, device rows use corner markers and selected detail rows keep their fill.
+- **Xfce panel** styling adds the pixel bevel and divider. Taskbar buttons and launchers keep their icon alignment when pressed.
+- **Xfwm and notifications** include active and inactive title bars, pixel-art window controls, and a translucent notification card. HDPI and XHDPI variants are included.
+
+### Power Manager device selection
+
+The Original theme shows the SMP L19M4PF7 battery and AC adapter selected, with focus on the device list and on the details pane for each device.
+
+![Power Manager Devices in Original with the SMP L19M4PF7 battery and AC adapter selected, each with focus on the device list and the details pane](assets/neocrystal-battery-ac-focus.png)
+
 ## Install and enable
 
 Run this from the project directory as your normal desktop user.

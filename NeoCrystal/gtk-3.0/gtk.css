@@ -41,9 +41,30 @@ treeview.view:selected {
 }
 
 .view:selected:focus,
-row:selected:focus,
 treeview.view:selected:focus {
   box-shadow: inset 2px 0 @crystal_cyan;
+}
+
+/* Power Manager's Devices list is a single-column tree inside a viewport.
+ * Scope the frame to that layout because GTK paints tree selections per cell. */
+list > row:selected,
+dialog notebook viewport treeview.view:selected {
+  background-color: transparent;
+  border-image: url("assets/row-selected-frame.png") 12 10 14 10 repeat;
+  border-image-width: 12px 10px 14px 10px;
+  box-shadow: none;
+}
+
+dialog notebook viewport treeview.view:selected,
+dialog notebook viewport treeview.view:selected:focus {
+  background-color: @theme_base_color;
+  box-shadow: none;
+}
+
+dialog notebook notebook frame treeview.view:selected,
+dialog notebook notebook frame treeview.view:selected:focus {
+  background-color: @theme_selected_bg_color;
+  box-shadow: none;
 }
 
 button,
@@ -376,57 +397,89 @@ tooltip.background {
   border-image: url("assets/panel-divider.png") 1 stretch;
 }
 
-/* Keep all five top and six bottom rows of the hover corners unscaled.
- * The painted border can extend into the padding without changing layout. */
+/* Paint button sprites independently of the layout border. */
 button:not(.flat):not(:disabled),
 button.flat:hover:not(:disabled),
 button.flat:active:not(:disabled),
 button.flat:checked:not(:disabled) {
   background-color: @crystal_face;
   background-clip: padding-box;
-  border: 4px solid transparent;
+  border-color: transparent;
   border-radius: 0;
   border-image: url("assets/button.png") 5 4 6 4 stretch;
   border-image-width: 5px 4px 6px 4px;
   box-shadow: none;
   color: #fff;
+}
+
+button:not(.flat):not(:disabled) {
+  border-width: 4px;
   padding: 1px 5px;
 }
 
-button:hover:not(:disabled) {
-  border-image-source: url("assets/button-hover.png");
+button:hover:not(:disabled),
+button.flat:hover:not(:disabled) {
+  border-image: url("assets/button-hover-large-corners.png") 10 8 12 8 stretch;
+  border-image-width: 10px 8px 12px 8px;
 }
 
 button:active:not(:disabled),
 button:checked:not(:disabled),
 button.flat:active:not(:disabled),
 button.flat:checked:not(:disabled) {
-  border-image-source: url("assets/button-pressed.png");
+  border-image: url("assets/button-pressed-large-corners.png") 10 8 12 8 stretch;
+  border-image-width: 10px 8px 12px 8px;
 }
 
 button:active:not(:disabled):not(.combo):not(.radio) {
   padding: 2px 5px 0;
 }
 
-/* Paint the artwork without making the dock reallocate its launchers. */
+button.flat:active:not(:disabled):not(.combo):not(.radio) {
+  padding: 3px 8px;
+}
+
+/* Keep task icons aligned while painting the full button sprites. */
+.xfce4-panel .tasklist button.toggle:not(#panel-tasklist-arrow) {
+  border-width: 1px;
+  min-height: 24px;
+  min-width: 16px;
+  padding: 4px 9px;
+}
+
+/* Keep launcher geometry consistent with Adwaita across button states. */
 .xfce4-panel button#launcher-button,
 .xfce4-panel button#launcher-arrow {
   border-width: 1px;
+  padding: 4px 9px;
+}
+
+.xfce4-panel button#launcher-button {
+  min-height: 24px;
+  min-width: 16px;
+}
+
+.xfce4-panel button#launcher-arrow {
+  min-height: 0;
+  min-width: 0;
 }
 
 .xfce4-panel button#launcher-button:hover:not(:disabled),
 .xfce4-panel button#launcher-arrow:hover:not(:disabled) {
-  border-image-source: url("assets/button-hover.png");
+  border-image: url("assets/button-hover-large-corners.png") 10 8 12 8 stretch;
+  border-image-width: 10px 8px 12px 8px;
 }
 
 .xfce4-panel button#launcher-button:active:not(:disabled),
 .xfce4-panel button#launcher-arrow:active:not(:disabled) {
-  border-image-source: url("assets/button-pressed.png");
+  border-image: url("assets/button-pressed-large-corners.png") 10 8 12 8 stretch;
+  border-image-width: 10px 8px 12px 8px;
 }
 
 combobox button.combo:not(:disabled) {
   background-color: @crystal_face;
-  border-image-source: url("assets/dropdown.png");
+  border-image: url("assets/dropdown.png") 5 4 6 4 stretch;
+  border-image-width: 5px 4px 6px 4px;
   color: #fff;
 }
 
@@ -595,18 +648,18 @@ combobox button.combo:checked:not(:active):not(:disabled) {
 }
 
 .stack-switcher > button:checked:not(:disabled) {
-  border-image-source: url("assets/segment-selected-frame.png");
+  border-image: url("assets/segment-selected-frame.png") 4 repeat;
 }
 
 .stack-switcher > button:hover:not(:disabled) {
   background-color: @crystal_hover;
-  border-image-source: url("assets/segment-hover-frame.png");
+  border-image: url("assets/segment-hover-frame.png") 4 repeat;
   color: @crystal_hover_ink;
 }
 
 .stack-switcher > button:active:not(:disabled) {
   background-color: @crystal_face;
-  border-image-source: url("assets/segment-selected-frame.png");
+  border-image: url("assets/segment-selected-frame.png") 4 repeat;
   color: #fff;
 }
 
@@ -681,6 +734,7 @@ scrollbar slider:active {
 /* The stepper sprites contain their own arrows and bevels. */
 scrollbar button:not(.flat):not(:disabled),
 scrollbar button:not(.flat):disabled,
+scrollbar button.flat:active:not(:disabled):not(.combo):not(.radio),
 scrollbar button:active:not(:disabled):not(.combo):not(.radio) {
   min-width: 20px;
   min-height: 22px;

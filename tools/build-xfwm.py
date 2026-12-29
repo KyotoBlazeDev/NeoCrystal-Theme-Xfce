@@ -199,6 +199,23 @@ def build_scrollbar_artwork(assets):
         )
 
 
+def large_button_corners(image):
+    frame = image.resize((2 * image.width, 2 * image.height), Image.Resampling.NEAREST)
+    center = image.width // 2
+    shadow = image.getpixel((center, image.height - 1))
+    height = next(
+        depth for depth in range(1, image.height)
+        if image.getpixel((center, image.height - 1 - depth)) != shadow
+    )
+    face = image.getpixel((center, image.height - 1 - height))
+    # Keep the original bevel depth while preserving the doubled accent pixels.
+    top = frame.height - 2 * height
+    band = frame.crop((0, top, frame.width, frame.height - height))
+    band.putdata([face if pixel == shadow else pixel for pixel in band.getdata()])
+    frame.paste(band, (0, top))
+    return frame
+
+
 def build_gtk_artwork():
     theme = THEME
     assets = theme / "gtk-3.0" / "assets"
@@ -219,6 +236,8 @@ def build_gtk_artwork():
             image.putdata([face if pixel == (255, 255, 255, 255) else pixel
                            for pixel in image.getdata()])
         image.save(assets / f"{name}.png")
+        if name in {"button-hover", "button-pressed"}:
+            large_button_corners(image).save(assets / f"{name}-large-corners.png")
         if name in {"tab-selected", "tab-hover"}:
             image.transpose(Image.Transpose.FLIP_TOP_BOTTOM).save(assets / f"{name}-bottom.png")
             image.transpose(Image.Transpose.ROTATE_90).save(assets / f"{name}-left.png")
@@ -238,6 +257,16 @@ def build_gtk_artwork():
         for offset, start, end in ((0, 0, 4), (4, 27, 28), (5, 50, 54)):
             strip.paste(face.crop((start, 0, end, 16)), (offset, 0))
         strip.save(assets / f"{name}-frame.png")
+        if name == "segment-selected":
+            accents = {strip.getpixel((0, 0)), strip.getpixel((2, 1))}
+            corners = Image.new("RGBA", strip.size)
+            corners.putdata([pixel if pixel in accents else TRANSPARENT for pixel in strip.getdata()])
+            # Keep the stretched edge slices clear of the corner pixels.
+            frame = Image.new("RGBA", (11, 18))
+            for x, dest_x in ((0, 0), (5, 7)):
+                frame.paste(corners.crop((x, 0, x + 4, 5)), (dest_x, 0))
+                frame.paste(corners.crop((x, 10, x + 4, 16)), (dest_x, 12))
+            frame.resize((22, 36), Image.Resampling.NEAREST).save(assets / "row-selected-frame.png")
 
     dropdown_faces = {
         "dropdown": (288, 75, 342, 91),
